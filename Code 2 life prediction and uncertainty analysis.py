@@ -301,7 +301,7 @@ with pd.ExcelWriter(f"{output_dir}/All_Summary.xlsx") as writer:
         L_all[group].to_excel(writer, sheet_name=f"L_{group}", index=False)
         L_CI_all[group].to_excel(writer, sheet_name=f"L_CI_{group}", index=False)
 
-print(f"✅ 所有 Excel 和图像已生成，保存在文件夹：{output_dir}")
+print(f"所有 Excel 和图像已生成，保存在文件夹：{output_dir}")
 
 # 10. 计算服役寿命 (F=0.9 对应的时间点)
 service_life_results = []
@@ -328,4 +328,4 @@ service_life_df = pd.DataFrame(service_life_results)
 with pd.ExcelWriter(f"{output_dir}/All_Summary.xlsx", mode="a", engine="openpyxl", if_sheet_exists="replace") as writer:
     service_life_df.to_excel(writer, sheet_name="Service_life_F=0.9", index=False)
 
-print("✅ 已计算服役寿命 (F=0.9 对应的时间)，并写入 All_Summary.xlsx 的 'Service_life_F=0.9' sheet。")
+print("已计算服役寿命 (F=0.9 对应的时间)，并写入 All_Summary.xlsx 的 'Service_life_F=0.9' sheet。")
